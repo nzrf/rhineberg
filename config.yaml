@@ -1,0 +1,70 @@
+# Everything you'd want to tweak lives here.
+
+map:
+  name: rhineberg
+  center_lat: 45.6366        # downtown Rhinelander
+  center_lon: -89.4121
+  # 5 km test:  grid 1024, cell_m 5    -> 5120 m
+  # full size:  grid 2048, cell_m 7.5  -> 15360 m
+  grid: 1024
+  cell_m: 5
+  image_px: 5120             # satellite + mask size. Keep it at 1 m per pixel.
+  crs: "EPSG:3071"           # Wisconsin Transverse Mercator, meters
+
+terrain:
+  dem_units: m               # m or ft. The county 2022 1-ft DEM is in feet.
+  # Real-world elevation (m) that becomes sea level in game.
+  # auto = the lowest water body in the map. Run `rhineberg terrain` and read
+  # build/water_bodies.csv, then set a number here once you like it.
+  sea_level_m: auto
+  sea_min_area_ha: 5         # ignore smaller water when picking auto
+  sea_tolerance_m: 1.5       # water within this of sea level joins the sea
+  min_land_m: 0.3            # dry land never drops below this
+  shore_slope: 0.12          # lakebed drop per meter from shore (made up, no survey data)
+  max_depth_m: 6
+  smooth_sigma_cells: 0      # light blur over everything, 0 = off
+  # Blur out modern grading, pits, etc: {lat: , lon: , radius_m: }
+  smooth_areas: []
+
+buildings:
+  match_m: 35                # how far a 1982 map square can be from today's building
+  shed_max_m2: 50            # smaller than this counts as a shed or garage
+  shed_with_house_m: 40      # sheds survive if this close to a kept house
+  rural_density: 1.0         # 0.7 = drop another 30% of rural houses
+  town_density: 1.0
+  restore_lost: false        # true = put a house on 1982 squares with nothing there today
+  drop_types: []             # OSM building/amenity/shop kinds to always drop, e.g. [carport]
+  town_drop_over_m2: 4000    # big boxes in the town tint get flagged for review
+
+topo:                        # color picking on the scanned 1982 map
+  res_m: 1.5
+  year: 1982
+  year_slack: 6              # accept neighboring sheets this many years off
+  black_max: 95
+  dot_min_m: 7
+  dot_max_m: 70
+  dot_min_fill: 0.68
+  town_fraction: 0.35
+  woods_fraction: 0.35
+  shift_e_m: 0               # nudge the scan if the overlay looks offset
+  shift_n_m: 0
+
+roads:
+  # OSM way ids or refs that didn't exist in 1982
+  drop_ids: []
+  drop_refs: []
+  width_m: {trunk: 11, primary: 10, secondary: 8, tertiary: 7, residential: 6,
+            unclassified: 6, track: 3.5, service: 4}
+
+trees:
+  spacing_m: 9               # bigger = fewer trees = better fps
+  clear_building_m: 9
+  clear_road_m: 5
+  chunk_lines: 100000        # split import files so Terrain Builder survives
+
+surface:
+  mode: synthetic            # synthetic, or naip (modern photo, shows modern houses)
+  max_per_tile: 5
+  tile_px: 512
+
+seed: 1982

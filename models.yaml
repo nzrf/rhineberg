@@ -1,0 +1,57 @@
+# Terrain Builder template names to use for each kind of building.
+# Names come from the template libraries in Bohemia's DayZ-Samples Test_Terrain.
+# The size cutoffs are guesses: the libraries don't list footprints. Fix them as
+# you see things look wrong in Buldozer.
+
+# First match wins. `kinds` are OSM building/amenity values.
+rules:
+  - {kinds: [place_of_worship, church, chapel], names: [Church2_1, Chapel]}
+  - {kinds: [hospital], names: [City_Hospital]}
+  - {kinds: [clinic, doctors], names: [Village_HealthCare]}
+  - {kinds: [school, college], names: [City_School]}
+  - {kinds: [police], names: [City_PoliceStation]}
+  - {kinds: [fire_station], names: [City_FireStation]}
+  - {kinds: [pub, bar, restaurant], names: [House_1B01_Pub, Village_Pub]}
+  - {kinds: [fuel], names: [FuelStation_Build]}
+  - {kinds: [shop, retail, commercial, supermarket], names: [Village_Store, City_Store, House_2B01, House_2B02]}
+  - {kinds: [townhall, courthouse, civic, public, government, office], names: [Office_Municipal1, Office1]}
+  - {kinds: [barn, farm_auxiliary, cowshed, stable], names: [Barn_Wood1, Barn_Wood2]}
+  - {kinds: [industrial, warehouse, manufacture, hangar], names: [Workshop1, Workshop2, Workshop4, Factory_Small]}
+  - {kinds: [garage, garages, carport], names: [Garage_Small]}
+  - {kinds: [boathouse], names: [Boathouse]}
+  - {kinds: [cabin, hut, bungalow], names: [Camp_House_brown, Camp_House_red, House_1W01]}
+
+# Everything else goes by footprint, in square meters.
+by_area:
+  - {max: 50, names: [Shed_W1, Shed_W2, Shed_W3, Shed_W5, Garage_Small]}
+  - {max: 90, names: [Camp_House_brown, House_1W01, House_1W02, House_1W03]}
+  - {max: 150, names: [House_1W04, House_1W05, House_1W06, House_1W07, House_1W08, House_1W09]}
+  - {max: 260, names: [House_1W10, House_1W11, House_1W12, House_2W01, House_2W02, House_2W03, House_2W04]}
+  - {max: 1200, names: [Workshop1, Workshop2, Garage_Big]}
+hand_place_over_m2: 1200   # mill, big schools, etc. Listed in build/hand_place.csv instead
+
+# Weighted tree mixes. European species standing in for Northwoods ones.
+trees:
+  conifer:   # red/white pine, spruce, fir
+    t_PinusSylvestris_2f: 3
+    t_PinusSylvestris_3f: 4
+    t_PiceaAbies_2f: 3
+    t_PiceaAbies_3f: 2
+    t_BetulaPendula_2f: 1
+  hardwood:  # aspen, birch, maple, oak
+    t_BetulaPendula_2f: 4
+    t_BetulaPendula_3f: 3
+    t_quercusRobur_2f: 2
+    t_populusNigra_3s: 0.3
+    t_PinusSylvestris_2f: 1
+  mixed:
+    t_PinusSylvestris_2f: 2
+    t_PinusSylvestris_3f: 2
+    t_PiceaAbies_2f: 2
+    t_BetulaPendula_2f: 3
+    t_quercusRobur_2f: 1
+  swamp:     # tamarack and black spruce
+    t_LarixDecidua_2f: 3
+    t_LarixDecidua_1f: 2
+    t_PiceaAbies_1f: 3
+    b_betulaHumilis_1s: 2

@@ -1,0 +1,14 @@
+# Source data and generated files are rebuilt by the scripts, never committed
+data/raw/**
+!data/raw/
+!data/raw/*/
+!data/raw/*/.gitkeep
+build/
+demo/
+*.pbo
+*.wrp
+*.paa
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
